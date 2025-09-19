@@ -1,0 +1,28 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <label for="celsius">celsius</label>
+    <input type="number" name="" id="celsius" oninput="celtoFar()" />
+    <label for="fahrenheit">fahrenheit</label>
+    <input type="number" name="" id="fahrenheit" oninput="fartoCel()" />
+  </body>
+  <script>
+    let celsiusValue = document.getElementById("celsius");
+    let fahrenheitValue = document.getElementById("fahrenheit");
+
+    celtoFar = () => {
+      let output = (parseFloat(celsiusValue.value) * 9) / 5 + 32;
+      fahrenheitValue.value = parseFloat(output.toFixed(2));
+    };
+    fartoCel = () => {
+      let output = ((parseFloat(fahrenheitValue.value) - 32) * 9) / 5;
+      celsiusValue.value = parseFloat(output.toFixed(2));
+      // celsiusVal= parseFloat(output.toFixed(2));
+      // celsiusValue.value = `${celsiusVal} F`;
+    };
+  </script>
+</html>
